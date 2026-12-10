@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The SIRENS | Born to Bewitch</title>
+    <link rel="stylesheet" href="lab1.css">
+    <script src="lab1.js" defer></script>
+</head>
+<body>
+
+    <nav id="nav1">
+        <a class="logo" href="#home" aria-label="The SIRENS home">
+            <img src="sirens.jpeg" alt="The SIRENS logo">
+        </a>
+
+        <div class="navlinks">
+            <a href="#home">HOME</a>
+            <a href="#new-in">NEW IN</a>
+            <a href="#collections">COLLECTIONS</a>
+            <a href="#clothing">CLOTHING</a>
+            <a href="#accessories">ACCESSORIES</a>
+            <a href="#sale">ABOUT US</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <section id="home" class="hero">
+            <h1>SIRENS</h1>
+            <p>Born to Bewitch.</p>
+            <hr>
+        </section>
+
+        <section id="new-in" class="new-in-section" style="background-image: url('chic.jpeg');">
+
+            <div class="new-in-heading">
+                <h2>NEW IN</h2>
+                <p>Discover the latest arrivals.</p>
+            </div>
+
+            <div class="education-container">
+
+                <div class="education-card">
+                    <h3>NEW CLOTHING</h3>
+                    <h4>FALL SPECIAL</h4>
+                    <img src="fall1.jpg" alt="Fall Special" class="img">
+                    <span>Click Now →</span>
+                    <p>To make your fall feel chic.</p>
+                    <p class="education-year">Recently added</p>
+                </div>
+
+                <div class="education-card">
+                    <h3>NEW JEWELLERY</h3>
+                    <h4>MINIMAL WEAR</h4>
+                    <img src="mini1.jpg" alt="Minimal jewellery" class="img">
+                    <span>Click Now →</span>
+                    <p>Minimal yet elegant designs.</p>
+                </div>
+
+                <div class="education-card">
+                    <h3>NEW ACCESSORIES</h3>
+                    <h4>STYLISH & COMFORTABLE</h4>
+                    <img src="acc1.jpg" alt="Stylish accessories" class="img">
+                    <span>Click Now →</span>
+                    <p>Stylish and comfortable accessories for every occasion.</p>
+                </div>
+
+            </div>
+            <div class="see-more">
+    <a href="#clothing">SEE MORE →</a>
+</div>
+        </section>
+
+      
+<section id="collections" class="collections-section" >
+
+    <div class="collection-heading">
+        <h2>THE ART OF BEING HER</h2>
+        <p>Six moods. Endless ways to express yourself.</p>
+    </div>
+
+    <div class="collection-grid">
+
+        <div class="collection-card old-money">
+            <div class="collection-info">
+                <h3>THE OLD MONEY </h3>
+                
+                <p>Elegance never goes out of style.</p>
+                <a href="#clothing">EXPLORE COLLECTION</a>
+            </div>
+        </div>
+
+        <div class="collection-card coquette">
+            <div class="collection-info">
+                <h3>THE COQUETTE CLUB</h3>
+                <p>A little romance in every detail.</p>
+                <a href="#clothing">EXPLORE COLLECTION</a>
+            </div>
+        </div>
+
+        <div class="collection-card dark-femme">
+            <div class="collection-info">
+                <h3>THE DARK FEMININE</h3>
+                <p>Bold, mysterious and unforgettable.</p>
+                <a href="#clothing">EXPLORE COLLECTION</a>
+            </div>
+        </div>
+
+        <div class="collection-card everyday">
+            <div class="collection-info">
+                <h3>THE EVERYDAY MUSE</h3>
+                <p>Effortless style, every single day.</p>
+                <a href="#clothing">EXPLORE COLLECTION</a>
+            </div>
+        </div>
+
+        <div class="collection-card golden-hour">
+            <div class="collection-info">
+                <h3>THE GOLDEN HOUR</h3>
+                <p>Little details. Endless elegance.</p>
+                <a href="#accessories">EXPLORE COLLECTION</a>
+            </div>
+        </div>
+
+        <div class="collection-card glamour">
+            <div class="collection-info">
+                <h3>THE GLAMOUR </h3>
+                <p>Made for moments that matter.</p>
+                <a href="#clothing">EXPLORE COLLECTION</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+        
+<section id="clothing" class="clothing-section " style="background-image: url('chic.jpeg');">
+
+    <div class="clothing-heading">
+        <h2>THE CLOTHING </h2>
+        <p>Dress like the woman you aspire to be.</p>
+    </div>
+
+    <div class="carousel-wrapper">
+
+        <button class="carousel-btn prev" onclick="scrollClothing(-1)" aria-label="Previous products">
+            &#10094;
+        </button>
+
+        <div class="clothing-carousel" id="clothingCarousel">
+
+            <div class="product-card">
+                <img src="67704.jpg" alt="Elegant outfit">
+                <h3>THE CLASSIC CHARM</h3>
+                <p>Elegant Everyday Wear</p>
+                <span>₹499</span>
+            </div>
+
+            <div class="product-card">
+                <img src="67748.jpg" alt="Chic outfit">
+                <h3>THE SOFT MUSE</h3>
+                <p>Minimal Chic Top</p>
+                <span>₹999</span>
+            </div>
+
+            <div class="product-card">
+                <img src="67795.jpg" alt="Fashion dress">
+                <h3>THE ROMANTIC </h3>
+                <p>Floral Summer Dress</p>
+                <span>₹399</span>
+            </div>
+
+            <div class="product-card">
+                <img src="cg.jpg" alt="Stylish outfit">
+                <h3>THE CITY GIRL</h3>
+                <p>Modern Casual Wear</p>
+                <span>₹999</span>
+            </div>
+
+            <div class="product-card">
+                <img src="67797.jpg" alt="Elegant fashion">
+                <h3>THE OLD MONEY</h3>
+                <p>Classic Luxury Shirt</p>
+                <span>₹1,599</span>
+            </div>
+
+            <div class="product-card">
+                <img src="67752.jpg" alt="Feminine outfit">
+                <h3>THE COQUETTE</h3>
+                <p>Feminine Lace Top</p>
+                <span>₹899</span>
+            </div>
+
+            <div class="product-card">
+                <img src="df.jpg" alt="Statement outfit">
+                <h3>THE DARK FEMME</h3>
+                <p>Statement Evening Dress</p>
+                <span>₹699</span>
+            </div>
+
+            <div class="product-card">
+                <img src="67753.jpg" alt="Fashion outfit">
+                <h3>THE GLAMOUR EDIT</h3>
+                <p>Premium Party Wear</p>
+                <span>₹1,799</span>
+            </div>
+
+        </div>
+
+        <button class="carousel-btn next" onclick="scrollClothing(1)" aria-label="Next products">
+            &#10095;
+        </button>
+
+    </div>
+
+    <div class="clothing-more">
+        <a href="#accessories">EXPLORE MORE →</a>
+    </div>
+
+</section>
+
+
+        <section id="accessories" class="clothing-section accessories-section">
+
+            <div class="clothing-heading">
+                <h2>THE ACCESSORIES </h2>
+                <p>Complete your look with the details that make it yours.</p>
+            </div>
+
+            <div class="carousel-wrapper">
+
+                <button class="carousel-btn prev" onclick="scrollAccessories(-1)" aria-label="Previous accessories">
+                    &#10094;
+                </button>
+
+                <div class="clothing-carousel" id="accessoriesCarousel">
+
+                    <div class="product-card">
+                        <img src="67733.jpg" alt="Elegant gold necklace">
+                        <h3>THE GOLDEN GLOW</h3>
+                        <p>Minimal Gold Necklace</p>
+                        <span>₹499</span>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="67735.jpg" alt="Elegant earrings">
+                        <h3>THE Beiber earrings</h3>
+                        <p>Classic Diamond Earrings</p>
+                        <span>₹399</span>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="67793.jpg" alt="Stylish handbag">
+                        <h3>THE CITY CARRY</h3>
+                        <p>Everyday Chic Handbag</p>
+                        <span>₹999</span>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="67734.jpg" alt="Delicate bracelet">
+                        <h3>THE DAINTY TOUCH</h3>
+                        <p>Delicate Charm Bracelet</p>
+                        <span>₹349</span>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="67738.jpg" alt="Fashion sunglasses">
+                        <h3>THE SUN KISS</h3>
+                        <p>Classic Frame Sunglasses</p>
+                        <span>₹599</span>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="67794.jpg" alt="Elegant hair accessory">
+                        <h3>THE SOFT FINISH</h3>
+                        <p>Chic Hair Clip Set</p>
+                        <span>₹249</span>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="67732.jpg" alt="Statement ring">
+                        <h3>THE STATEMENT</h3>
+                        <p>Golden Statement Ring</p>
+                        <span>₹299</span>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="67737.jpg" alt="Elegant scarf">
+                        <h3>THE SILK TOUCH</h3>
+                        <p>Printed Style Scarf</p>
+                        <span>₹699</span>
+                    </div>
+
+                </div>
+
+                <button class="carousel-btn next" onclick="scrollAccessories(1)" aria-label="Next accessories">
+                    &#10095;
+                </button>
+
+            </div>
+
+            <div class="clothing-more">
+                <a href="#sale">EXPLORE MORE →</a>
+            </div>
+
+        </section>
+
+       
+            
+<section id="sale" class="content-section about-section" style="background-image: url('chic.jpeg');">
+
+    <h2>ABOUT THE SIRENS</h2>
+
+    <h3>Not just a style. A statement. A spell.</h3>
+
+    <p>
+        At THE SIRENS, we believe that fashion is more than what you wear —
+        it's the way you express yourself without saying a word.
+    </p>
+
+    <p>
+        Inspired by timeless elegance, effortless femininity and modern chic,
+        we bring you carefully curated clothing, jewellery and accessories
+        designed to make every moment feel extraordinary.
+    </p>
+
+    <p>
+        From subtle everyday elegance to captivating statement pieces,
+        every collection is created for the woman who loves to stand out
+        while staying unapologetically herself.
+    </p>
+
+    <p>
+        We don't follow trends. We create impressions.
+    </p>
+
+    <h3>Because every woman deserves to feel beautiful, confident and unforgettable.</h3>
+
+    <h2 class="brand-signature">THE SIRENS</h2>
+
+    <p class="brand-tagline">Born to Bewitch.</p>
+
+</section>
+
+        
+
+    </main>
+
+    <script>
+        function scrollAccessories(direction) {
+            const carousel = document.getElementById("accessoriesCarousel");
+            const card = carousel.querySelector(".product-card");
+            const gap = 22;
+            const scrollAmount = card.offsetWidth + gap;
+            carousel.scrollBy({ left: direction * scrollAmount, behavior: "smooth" });
+        }
+    </script>
+
+</body>
+</html>
