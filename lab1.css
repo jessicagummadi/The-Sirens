@@ -14,7 +14,11 @@ body {
     background-color: #3B241A;
     color: #F3EBDD;
     font-family: Georgia, serif;
+    background-image: url(\Users\jessi\Desktop\The-Sirens\Assets\BACK.jpg);
+   
 }
+
+
 
 #nav1 {
     display: flex;
@@ -397,27 +401,27 @@ hr {
 }
 
 .old-money {
-    background-image: url("old.jpg");
+    background-image: url("Assets/old.jpg");
 }
 
 .coquette {
-    background-image: url("coq.jpg");
+    background-image: url("Assets/coq.jpg");
 }
 
 .dark-femme {
-    background-image: url("fem.jpg");
+    background-image: url("Assets/fem.jpg");
 }
 
 .everyday {
-    background-image: url("every.jpg");
+    background-image: url("Assets/every.jpg");
 }
 
 .golden-hour {
-    background-image: url("gold.jpg");
+    background-image: url("Assets/gold.jpg");
 }
 
 .glamour {
-    background-image: url("glam.jpg");
+    background-image: url("Assets/glam.jpg");
 }
 
 @media (max-width: 850px) {
