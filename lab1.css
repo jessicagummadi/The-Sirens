@@ -983,3 +983,213 @@ td {
         animation-duration: 0.01ms !important;
     }
 }
+
+
+/* ===================== LAB TASK 2 ENHANCEMENTS ===================== */
+.music-toggle,
+.music-close {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.music-toggle {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 15px;
+    transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+
+.music-toggle:hover,
+.music-toggle[aria-expanded="true"] {
+    background: var(--accent);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.music-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 4%;
+    z-index: 1100;
+    width: min(350px, calc(100vw - 28px));
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--nav-background);
+    box-shadow: var(--shadow);
+}
+
+.music-panel[hidden] { display: none; }
+
+.music-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.music-panel > p {
+    margin: 8px 0 10px;
+    font-family: var(--heading-font);
+    font-size: 15px;
+}
+
+.music-panel iframe {
+    display: block;
+    border: 0;
+    border-radius: 8px;
+}
+
+.music-panel small,
+.media-note {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.music-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.outline-button,
+.text-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    margin: 10px 8px 0 0;
+    padding: 10px 17px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--text);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+
+.outline-button:hover,
+.text-button:hover {
+    background: var(--accent);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.text-button {
+    border-color: transparent;
+    color: var(--accent);
+}
+
+.media-section {
+    padding: 78px 6%;
+    border-top: 1px solid rgba(201, 167, 124, .35);
+    background: var(--primary);
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.media-card,
+.lab-demo-panel {
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-soft);
+}
+
+.media-kicker {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.media-card h3,
+.lab-demo-panel h3 {
+    margin: 10px 0;
+    font-family: var(--heading-font);
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.media-card p,
+.lab-demo-panel p {
+    margin: 8px 0 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.media-card audio,
+.media-card video {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+}
+
+.media-card video {
+    max-height: 280px;
+    background: #100D0B;
+    object-fit: contain;
+}
+
+.lab-demo-panel {
+    max-width: 1100px;
+    margin: 24px auto 0;
+    text-align: center;
+}
+
+.lab-tip-message {
+    min-height: 24px;
+    color: var(--accent) !important;
+}
+
+.video-frame iframe {
+    min-height: 315px;
+}
+
+@media (max-width: 760px) {
+    .music-panel {
+        right: 12px;
+    }
+    .media-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .media-section {
+        padding: 55px 16px;
+    }
+    .media-card,
+    .lab-demo-panel {
+        padding: 19px;
+    }
+    .nav-actions {
+        gap: 5px;
+    }
+    .music-toggle,
+    .theme-toggle {
+        width: 34px;
+        height: 34px;
+    }
+}
