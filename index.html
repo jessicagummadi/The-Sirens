@@ -7,7 +7,22 @@
     <meta name="theme-color" content="#3B241A">
     <title>THE SIRENS | Born to Bewitch</title>
     <link rel="icon" type="image/jpeg" href="Assets/sirens.jpeg">
+    <!-- Task 2 CDN resources: Font Awesome icons + AOS scroll animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <style>
+        /* Internal CSS demonstration for Web Technologies Lab Task 2 */
+        .lab-inline-demo { color: var(--accent); font-style: italic; }
+    </style>
     <link rel="stylesheet" href="lab1.css">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+    <script>
+        // Internal JavaScript demonstration for Web Technologies Lab Task 2
+        function showLabTip() {
+            const tip = document.getElementById("labTipMessage");
+            if (tip) tip.textContent = "Choose one statement piece and let the rest of your look stay effortless.";
+        }
+    </script>
     <script src="lab1.js" defer></script>
 </head>
 <body id="top">
@@ -35,7 +50,26 @@
 
             <div class="nav-actions">
                 <span class="cart-count" aria-live="polite">Cart (<span id="cartCount">0</span>)</span>
+                <button class="music-toggle" id="musicToggle" type="button"
+                    aria-label="Open music player" aria-expanded="false" aria-controls="musicPanel"
+                    title="Listen to the THE SIRENS playlist">
+                    <i class="fa-solid fa-music" aria-hidden="true"></i>
+                </button>
                 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">☾</button>
+            </div>
+            <div class="music-panel" id="musicPanel" hidden>
+                <div class="music-panel-heading">
+                    <span>NOW PLAYING</span>
+                    <button type="button" class="music-close" id="musicClose" aria-label="Close music player">×</button>
+                </div>
+                <p>So Easy (To Fall In Love) — Olivia Dean</p>
+                <iframe
+                    src="https://open.spotify.com/embed/track/6sGIMrtIzQjdzNndVxe397?utm_source=generator"
+                    title="Spotify player for So Easy (To Fall In Love) by Olivia Dean"
+                    width="100%" height="152" loading="lazy"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+                </iframe>
+                <small>Playback is controlled by the Spotify player.</small>
             </div>
         </nav>
     </header>
@@ -48,6 +82,9 @@
                 <p class="hero-tagline">Born to Bewitch.</p>
                 <p class="hero-description">Clothing, jewellery and details that make every entrance unforgettable.</p>
                 <a class="primary-button" href="#clothing">SHOP NOW</a>
+                <button class="outline-button" id="stylePromptBtn" type="button">PERSONALISE YOUR EDIT</button>
+                <button class="text-button" id="welcomeBtn" type="button">A NOTE FROM THE SIRENS</button>
+                <p class="lab-inline-demo" style="margin-top: 12px;">A little style, a little magic.</p>
             </div>
             <div class="hero-image-wrap">
                 <img src="Assets/home.jpg" alt="Fashion-inspired editorial image for THE SIRENS" class="hero-image">
@@ -62,7 +99,7 @@
             </div>
 
             <div class="new-in-grid">
-                <article class="education-card">
+                <article class="education-card" data-aos="fade-up">
                     <h3>NEW CLOTHING</h3>
                     <h4>FALL SPECIAL</h4>
                     <img src="Assets/fall1.jpg" alt="New fall clothing collection">
@@ -70,7 +107,7 @@
                     <a href="#clothing" class="text-link">EXPLORE CLOTHING →</a>
                 </article>
 
-                <article class="education-card">
+                <article class="education-card" data-aos="fade-up">
                     <h3>NEW JEWELLERY</h3>
                     <h4>MINIMAL WEAR</h4>
                     <img src="Assets/mini1.jpg" alt="Minimal jewellery from the new collection">
@@ -78,7 +115,7 @@
                     <a href="#accessories" class="text-link">EXPLORE JEWELLERY →</a>
                 </article>
 
-                <article class="education-card">
+                <article class="education-card" data-aos="fade-up">
                     <h3>NEW ACCESSORIES</h3>
                     <h4>STYLISH & COMFORTABLE</h4>
                     <img src="Assets/acc1.jpg" alt="Stylish new fashion accessories">
@@ -97,21 +134,21 @@
             </div>
 
             <div class="collection-grid">
-                <article class="collection-card old-money">
+                <article class="collection-card old-money" data-aos="fade-up">
                     <div class="collection-info">
                         <h3>THE OLD MONEY</h3>
                         <p>Elegance never goes out of style.</p>
                         <a href="#clothing">EXPLORE COLLECTION</a>
                     </div>
                 </article>
-                <article class="collection-card coquette">
+                <article class="collection-card coquette" data-aos="fade-up" data-aos-delay="80">
                     <div class="collection-info">
                         <h3>THE COQUETTE CLUB</h3>
                         <p>A little romance in every detail.</p>
                         <a href="#clothing">EXPLORE COLLECTION</a>
                     </div>
                 </article>
-                <article class="collection-card dark-femme">
+                <article class="collection-card dark-femme" data-aos="fade-up" data-aos-delay="160">
                     <div class="collection-info">
                         <h3>THE DARK FEMININE</h3>
                         <p>Bold, mysterious and unforgettable.</p>
@@ -234,13 +271,55 @@
             <p class="small-note">Prices are the sample prices currently displayed on this student landing page and can be edited in lab1.js.</p>
         </section>
 
+
+        <section id="sound-and-motion" class="media-section section-anchor">
+            <div class="section-heading" data-aos="fade-up">
+                <p class="eyebrow">The mood of THE SIRENS</p>
+                <h2>SOUND &amp; MOTION</h2>
+                <p>A little music and a closer look at our style.</p>
+            </div>
+
+            <div class="media-grid">
+                <article class="media-card" data-aos="fade-up">
+                    <span class="media-kicker"><i class="fa-solid fa-headphones" aria-hidden="true"></i> THE SIRENS SOUNDTRACK</span>
+                    <h3>Set the mood</h3>
+                    <p>Play the audio track below. Add your own licensed MP3 file to the audio folder.</p>
+                    <audio controls preload="none">
+                        <source src="C:\Users\jessi\Downloads\sirens_lab_task_files\audio\Olivia Dean - So Easy (To Fall In Love).mp3" type="audio/mpeg">
+                        <source src="audio/sirens-theme.ogg" type="audio/ogg">
+                        Your browser does not support the audio element. Please use a modern browser.
+                    </audio>
+                    <small class="media-note">The Olivia Dean song is available through the music button in the navigation bar.</small>
+                </article>
+
+                <article class="media-card" data-aos="fade-up" data-aos-delay="100">
+                    <span class="media-kicker"><i class="fa-solid fa-film" aria-hidden="true"></i> THE STYLE FILM</span>
+                    <h3>Fashion in motion</h3>
+                    <p>Add a short brand or product video to the videos folder.</p>
+                    <video controls preload="metadata" poster="Assets/home.jpg">
+                        <source src="videos/sirens-fashion-film.mp4" type="video/mp4">
+                        <source src="videos/sirens-fashion-film.webm" type="video/webm">
+                        Your browser does not support the video element. Please use a modern browser.
+                    </video>
+                    <small class="media-note">Place your own video files in <strong>videos/</strong> and keep the filenames above.</small>
+                </article>
+            </div>
+
+            <div class="lab-demo-panel" data-aos="fade-up">
+                <h3>THE SIRENS STYLE DESK</h3>
+                <p>Try the small interaction below — it demonstrates inline and internal JavaScript.</p>
+                <button class="outline-button" type="button" onclick="showLabTip()">SHOW A STYLE TIP</button>
+                <p id="labTipMessage" class="lab-tip-message" aria-live="polite"></p>
+            </div>
+        </section>
+
         <section id="find-us" class="find-us-section section-anchor">
             <div class="section-heading">
                 <p class="eyebrow">A closer look</p>
                 <h2>FIND US / WATCH US</h2>
                 <p>Replace the sample video below with your own brand introduction or fashion reel.</p>
             </div>
-         ```html
+         
 <div class="video-frame">
     <iframe
         src="https://www.youtube.com/embed/jNTGTLwRocI"
@@ -249,11 +328,19 @@
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen>
+        
     </iframe>
+    <iframe
+     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7639.355799710318!2d80.81927868846827!3d16.792693285985973!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3675e5f312c661%3A0xab7189f421622491!2sIIIT%20Nuzvid%20Campus%2C%20Nuzividu%2C%20Andhra%20Pradesh%20521202!5e0!3m2!1sen!2sin!4v1797332362870!5m2!1sen!2sin" 
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+    </iframe>
+      
 </div>
 
 <p class="small-note">Discover the world of THE SIRENS.</p>
-```
 
         </section>
 
