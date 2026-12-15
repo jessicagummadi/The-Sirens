@@ -1,3 +1,4 @@
+
 const clothingProducts = [
     { name: "THE CLASSIC CHARM", description: "Elegant Everyday Wear", price: 499, image: "Assets/67704.jpg", category: "clothing" },
     { name: "THE SOFT MUSE", description: "Minimal Chic Top", price: 999, image: "Assets/67748.jpg", category: "clothing" },
@@ -19,7 +20,7 @@ const accessoryProducts = [
     { name: "THE SOFT FINISH", description: "Chic Hair Clip Set", price: 249, image: "Assets/67794.jpg", category: "accessories" },
     { name: "THE STATEMENT", description: "Golden Statement Ring", price: 299, image: "Assets/67732.jpg", category: "accessories" },
     { name: "THE SILK TOUCH", description: "Printed Style Scarf", price: 699, image: "Assets/67737.jpg", category: "accessories" },
-    { name: "THE GLAMOUR EDIT", description: "Premium Bangles ", price: 299, image: "Assets/Bang.jpg", category: "clothing" }
+    { name: "THE GLAMOUR EDIT", description: "Premium Bangles", price: 299, image: "Assets/Bang.jpg", category: "accessories" }
 ];
 
 let cartCount = Number(localStorage.getItem("sirensCartCount")) || 0;
@@ -27,6 +28,7 @@ let cartCount = Number(localStorage.getItem("sirensCartCount")) || 0;
 function showGreeting() {
     const greetingElement = document.getElementById("greeting");
     const hour = new Date().getHours();
+
     let greeting = "A little elegance, every day";
 
     if (hour < 12) {
@@ -44,6 +46,7 @@ function showGreeting() {
 
 function setFooterYear() {
     const yearElement = document.getElementById("currentYear");
+
     if (yearElement) {
         yearElement.textContent = new Date().getFullYear();
     }
@@ -72,18 +75,22 @@ function createProductCard(product, index) {
     button.className = "add-to-cart";
     button.type = "button";
     button.textContent = "ADD TO CART";
+
     button.dataset.productName = product.name;
     button.dataset.productIndex = String(index);
+
     button.addEventListener("click", function () {
         addToCart(product.name);
     });
 
     article.append(image, title, description, price, button);
+
     return article;
 }
 
 function renderProducts(products, containerId) {
     const container = document.getElementById(containerId);
+
     if (!container) return;
 
     container.replaceChildren();
@@ -95,17 +102,27 @@ function renderProducts(products, containerId) {
 
 function updateCartDisplay() {
     const countElement = document.getElementById("cartCount");
+
     if (countElement) {
         countElement.textContent = String(cartCount);
     }
 }
 
 function addToCart(productName) {
-    cartCount += 1;
+    const confirmed = window.confirm(
+        "Add " + productName + " to your THE SIRENS cart?"
+    );
+
+    if (!confirmed) return;
+
+    cartCount++;
+
     localStorage.setItem("sirensCartCount", String(cartCount));
+
     updateCartDisplay();
 
     const message = document.getElementById("cartMessage");
+
     if (message) {
         message.textContent = productName + " added to your cart.";
     }
@@ -113,9 +130,11 @@ function addToCart(productName) {
 
 function setupThemeToggle() {
     const themeButton = document.getElementById("themeToggle");
+
     if (!themeButton) return;
 
     const savedTheme = localStorage.getItem("sirensTheme");
+
     if (savedTheme === "dark") {
         document.body.classList.add("dark");
     }
@@ -124,36 +143,55 @@ function setupThemeToggle() {
 
     themeButton.addEventListener("click", function () {
         document.body.classList.toggle("dark");
-        const theme = document.body.classList.contains("dark") ? "dark" : "light";
+
+        const theme = document.body.classList.contains("dark")
+            ? "dark"
+            : "light";
+
         localStorage.setItem("sirensTheme", theme);
+
         updateThemeButton();
     });
 }
 
 function updateThemeButton() {
     const themeButton = document.getElementById("themeToggle");
+
     if (!themeButton) return;
 
     const isDark = document.body.classList.contains("dark");
+
     themeButton.textContent = isDark ? "☀" : "☾";
-    themeButton.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+
+    themeButton.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light theme" : "Switch to dark theme"
+    );
 }
 
 function setupBackToTop() {
     const backButton = document.getElementById("backToTop");
+
     if (!backButton) return;
 
     window.addEventListener("scroll", function () {
-        backButton.classList.toggle("visible", window.scrollY > 300);
+        backButton.classList.toggle(
+            "visible",
+            window.scrollY > 300
+        );
     });
 
     backButton.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     });
 }
 
 function setupEnquiryForm() {
     const form = document.getElementById("enquiryForm");
+
     if (!form) return;
 
     form.addEventListener("submit", function (event) {
@@ -162,9 +200,11 @@ function setupEnquiryForm() {
         const name = document.getElementById("customerName");
         const email = document.getElementById("customerEmail");
         const message = document.getElementById("customerMessage");
+
         const nameError = document.getElementById("nameError");
         const emailError = document.getElementById("emailError");
         const messageError = document.getElementById("messageError");
+
         const status = document.getElementById("formStatus");
 
         nameError.textContent = "";
@@ -173,6 +213,7 @@ function setupEnquiryForm() {
         status.textContent = "";
 
         let isValid = true;
+
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (name.value.trim().length < 3) {
@@ -195,22 +236,35 @@ function setupEnquiryForm() {
             return;
         }
 
-        status.textContent = "Thank you, " + name.value.trim() + "! Your enquiry has been validated.";
+        status.textContent =
+            "Thank you, " + name.value.trim() +
+            "! Your enquiry has been validated.";
+
         form.reset();
     });
 }
 
 function setupExternalLinkConfirmation() {
-    document.querySelectorAll('a[target="_blank"], a[href^="mailto:"]').forEach(function (link) {
+    document.querySelectorAll(
+        'a[target="_blank"], a[href^="mailto:"]'
+    ).forEach(function (link) {
         link.addEventListener("click", function (event) {
             const destination = link.getAttribute("href") || "";
+
             if (destination.includes("YOUR_EMAIL")) {
                 event.preventDefault();
-                alert("Please replace YOUR_EMAIL@example.com in the HTML with your real email address.");
+
+                alert(
+                    "Please replace YOUR_EMAIL@example.com in the HTML with your real email address."
+                );
+
                 return;
             }
 
-            const confirmed = window.confirm("You are leaving THE SIRENS website. Continue?");
+            const confirmed = window.confirm(
+                "You are leaving THE SIRENS website. Continue?"
+            );
+
             if (!confirmed) {
                 event.preventDefault();
             }
@@ -221,21 +275,105 @@ function setupExternalLinkConfirmation() {
 function setupMobileMenu() {
     const menuButton = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
+
     if (!menuButton || !navLinks) return;
 
     menuButton.addEventListener("click", function () {
         const isOpen = navLinks.classList.toggle("open");
+
         menuButton.setAttribute("aria-expanded", String(isOpen));
-        menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation" : "Open navigation"
+        );
     });
 
     navLinks.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
             navLinks.classList.remove("open");
+
             menuButton.setAttribute("aria-expanded", "false");
             menuButton.setAttribute("aria-label", "Open navigation");
         });
     });
+}
+
+function setupMusicToggle() {
+    const musicButton = document.getElementById("musicToggle");
+    const musicPanel = document.getElementById("musicPanel");
+    const closeButton = document.getElementById("musicClose");
+
+    if (!musicButton || !musicPanel) return;
+
+    function setMusicPanel(open) {
+        musicPanel.hidden = !open;
+
+        musicButton.setAttribute("aria-expanded", String(open));
+
+        musicButton.setAttribute(
+            "aria-label",
+            open ? "Close music player" : "Open music player"
+        );
+    }
+
+    musicButton.addEventListener("click", function () {
+        setMusicPanel(musicPanel.hidden);
+    });
+
+    if (closeButton) {
+        closeButton.addEventListener("click", function () {
+            setMusicPanel(false);
+        });
+    }
+
+    document.addEventListener("click", function (event) {
+        if (
+            !musicPanel.hidden &&
+            !musicPanel.contains(event.target) &&
+            !musicButton.contains(event.target)
+        ) {
+            setMusicPanel(false);
+        }
+    });
+}
+
+function setupLabTaskInteractions() {
+    const welcomeButton = document.getElementById("welcomeBtn");
+    const promptButton = document.getElementById("stylePromptBtn");
+
+    if (welcomeButton) {
+        welcomeButton.addEventListener("click", function () {
+            alert(
+                "Welcome to THE SIRENS — Born to Bewitch. Make every entrance unforgettable."
+            );
+        });
+    }
+
+    if (promptButton) {
+        promptButton.addEventListener("click", function () {
+            const visitorName = window.prompt("What should we call you?");
+
+            if (visitorName === null) return;
+
+            const cleanName = visitorName.trim();
+
+            if (!cleanName) {
+                alert("Please enter a name to personalise your style edit.");
+                return;
+            }
+
+            const message = document.getElementById("cartMessage");
+
+            if (message) {
+                message.textContent =
+                    "Welcome, " + cleanName +
+                    " — your THE SIRENS style edit is ready to explore.";
+            }
+
+            alert("Lovely to meet you, " + cleanName + "!");
+        });
+    }
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -246,11 +384,20 @@ document.addEventListener("DOMContentLoaded", function () {
     renderProducts(accessoryProducts, "accessoryProducts");
 
     updateCartDisplay();
+
     setupThemeToggle();
     setupBackToTop();
     setupEnquiryForm();
     setupExternalLinkConfirmation();
     setupMobileMenu();
+    setupMusicToggle();
+    setupLabTaskInteractions();
 
-    alert("Welcome to THE SIRENS — Born to Bewitch.");
+    if (window.AOS) {
+        window.AOS.init({
+            duration: 700,
+            once: true,
+            offset: 70
+        });
+    }
 });
