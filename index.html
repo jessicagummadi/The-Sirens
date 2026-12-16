@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="THE SIRENS — timeless clothing, jewellery and accessories. Born to Bewitch.">
     <meta name="theme-color" content="#3B241A">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>THE SIRENS | Born to Bewitch</title>
     <link rel="icon" type="image/jpeg" href="Assets/sirens.jpeg">
     <!-- Task 2 CDN resources: Font Awesome icons + AOS scroll animations -->
@@ -49,7 +50,7 @@
             </div>
 
             <div class="nav-actions">
-                <span class="cart-count" aria-live="polite">Cart (<span id="cartCount">0</span>)</span>
+                <span class="cart-count" aria-live="polite class=.cart-icon">&#128722; (<span id="cartCount">0</span>)</span>
                 <button class="music-toggle" id="musicToggle" type="button"
                     aria-label="Open music player" aria-expanded="false" aria-controls="musicPanel"
                     title="Listen to the THE SIRENS playlist">
@@ -268,7 +269,6 @@
                     </tbody>
                 </table>
             </div>
-            <p class="small-note">Prices are the sample prices currently displayed on this student landing page and can be edited in lab1.js.</p>
         </section>
 
 
@@ -283,31 +283,27 @@
                 <article class="media-card" data-aos="fade-up">
                     <span class="media-kicker"><i class="fa-solid fa-headphones" aria-hidden="true"></i> THE SIRENS SOUNDTRACK</span>
                     <h3>Set the mood</h3>
-                    <p>Play the audio track below. Add your own licensed MP3 file to the audio folder.</p>
                     <audio controls preload="none">
-                        <source src="C:\Users\jessi\Downloads\sirens_lab_task_files\audio\Olivia Dean - So Easy (To Fall In Love).mp3" type="audio/mpeg">
+                        <source src="audio/Olivia Dean - So Easy (To Fall In Love).mp3" type="audio/mpeg">
                         <source src="audio/sirens-theme.ogg" type="audio/ogg">
-                        Your browser does not support the audio element. Please use a modern browser.
+                       
                     </audio>
-                    <small class="media-note">The Olivia Dean song is available through the music button in the navigation bar.</small>
+                    <p class="media-note">The Olivia Dean song is available through the music button in the navigation bar.</p>
                 </article>
 
                 <article class="media-card" data-aos="fade-up" data-aos-delay="100">
                     <span class="media-kicker"><i class="fa-solid fa-film" aria-hidden="true"></i> THE STYLE FILM</span>
                     <h3>Fashion in motion</h3>
-                    <p>Add a short brand or product video to the videos folder.</p>
-                    <video controls preload="metadata" poster="Assets/home.jpg">
-                        <source src="https://www.youtube.com/embed/jNTGTLwRocI" type="video/mp4">
-                        <source src="videos/sirens-fashion-film.webm" type="video/webm">
-                        Your browser does not support the video element. Please use a modern browser.
-                    </video>
-                    <small class="media-note">Place your own video files in <strong>videos/</strong> and keep the filenames above.</small>
+                   <button class="video-cover" onclick="playFashionVideo(this)"> 
+                    <img src ="Assets/sirens.jpeg"
+                    alt="The Sirens Style Film">
+                    <span class="play-icon">&#9654;</span>
+                   </button>
                 </article>
             </div>
 
             <div class="lab-demo-panel" data-aos="fade-up">
                 <h3>THE SIRENS STYLE DESK</h3>
-                <p>Try the small interaction below — it demonstrates inline and internal JavaScript.</p>
                 <button class="outline-button" type="button" onclick="showLabTip()">SHOW A STYLE TIP</button>
                 <p id="labTipMessage" class="lab-tip-message" aria-live="polite"></p>
             </div>
@@ -317,7 +313,6 @@
             <div class="section-heading">
                 <p class="eyebrow">A closer look</p>
                 <h2>FIND US / WATCH US</h2>
-                <p>Replace the sample video below with your own brand introduction or fashion reel.</p>
             </div>
          
 <div class="video-frame">
