@@ -20,7 +20,7 @@ const accessoryProducts = [
     { name: "THE SOFT FINISH", description: "Chic Hair Clip Set", price: 249, image: "Assets/67794.jpg", category: "accessories" },
     { name: "THE STATEMENT", description: "Golden Statement Ring", price: 299, image: "Assets/67732.jpg", category: "accessories" },
     { name: "THE SILK TOUCH", description: "Printed Style Scarf", price: 699, image: "Assets/67737.jpg", category: "accessories" },
-    { name: "THE GLAMOUR EDIT", description: "Premium Bangles", price: 299, image: "Assets/bang.jpg", category: "accessories" }
+    { name: "THE GLAMOUR EDIT", description: "Premium Bangles", price: 299, image: "Assets/Bang.jpg", category: "accessories" }
 ];
 
 let cartCount = Number(localStorage.getItem("sirensCartCount")) || 0;
@@ -401,3 +401,16 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+  function playFashionVideo(button) {
+    button.innerHTML = `
+        <iframe
+            src="https://www.youtube-nocookie.com/embed/jNTGTLwRocI?start=36&autoplay=1"
+            title="Sirens Fashion Film"
+            allow="autoplay; encrypted-media"
+            picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    `;
+}
+
